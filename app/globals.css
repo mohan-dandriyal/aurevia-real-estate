@@ -1,0 +1,256 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --section-padding: clamp(3rem, 7vw, 7rem);
+    color-scheme: light;
+    --font-primary: var(--site-body), Arial, sans-serif;
+    --font-heading: var(--site-heading), Arial, sans-serif;
+    --color-on-accent: #fff;
+    --site-card-radius: 1rem;
+  }
+
+  body {
+    font-family: var(--font-primary);
+    background: var(--color-bg-light);
+    color: var(--color-text);
+  }
+
+  ::selection {
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+  }
+
+  :where(a, button, summary, input, select, textarea):focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+}
+
+.site-interior h1,
+.site-interior h2,
+.site-interior :is(.contact-form-title, .form-section-title, .faq-form-title, .cta-banner-title) {
+  font-family: var(--font-heading);
+  font-weight: 650;
+  line-height: .97;
+  letter-spacing: -.055em;
+  text-wrap: balance;
+}
+
+.site-interior h1 {
+  font-size: clamp(1.85rem, 3.6vw, 3.55rem);
+  line-height: 1.04;
+  letter-spacing: -.045em;
+}
+
+.section-heading {
+  font-family: var(--font-heading);
+  font-size: clamp(2.15rem, 4.6vw, 4.9rem);
+  font-weight: 700;
+  line-height: .91;
+  letter-spacing: -.075em;
+  text-wrap: balance;
+}
+
+.site-interior h2 {
+  font-size: clamp(1.65rem, 2.65vw, 2.7rem);
+  line-height: 1.1;
+  letter-spacing: -.045em;
+}
+
+.section-kicker {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  color: var(--color-accent);
+  font-size: .7rem;
+  font-weight: 800;
+  letter-spacing: .19em;
+  text-transform: uppercase;
+}
+
+.section-kicker::before {
+  content: "";
+  flex: 0 0 1.25rem;
+  height: 1px;
+  background: currentColor;
+}
+
+.section-shell {
+  width: 100%;
+  max-width: 1560px;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+.section-space { padding-block: var(--section-padding); }
+
+@media (min-width: 640px) {
+  .section-shell { padding-inline: 2.5rem; }
+}
+
+@media (min-width: 1024px) {
+  .section-shell { padding-inline: 3.5rem; }
+}
+
+.site-interior :is(.cta-banner-title, .contact-form-title, .form-section-title, .faq-form-title),
+.site-interior aside h2 { font-size: clamp(1.4rem, 2.6vw, 2.15rem); }
+
+.site-interior .heading-decorator { display: none; }
+
+.site-interior :is(input, select, textarea):not([type="checkbox"], [type="radio"], [type="range"], [type="hidden"]) {
+  border-color: var(--color-field-border);
+  border-radius: .65rem;
+  background-color: var(--color-surface);
+  color: var(--color-text);
+}
+.site-interior :is(input, textarea)::placeholder { color: var(--color-text-light); }
+.site-interior :is(input, select, textarea):focus { border-color: var(--color-accent); }
+
+:is(.bg-accent, [class~="bg-[var(--color-accent)]"], [class~="[background-color:var(--color-accent)]"], [class~="hover:[background-color:var(--color-accent)]"]:hover) {
+  color: var(--color-on-accent);
+}
+.site-interior :is(a, button):is([type="submit"], .bg-accent, [class~="bg-[var(--color-accent)]"], [class~="[background-color:var(--color-accent)]"], [class~="hover:[background-color:var(--color-accent)]"]:hover) {
+  border-radius: 99px;
+}
+
+.site-interior :is(.prop-list-card, .services-grid-card, .award-card, .testigrid-card, .pkg-card, .teams-grid-card, .brochure-list-card, .sitemap-group-card, .career-list-job-card, .partner-logo-box, .sidebar-widget) {
+  border-radius: var(--site-card-radius);
+  box-shadow: none;
+  border-color: var(--color-border);
+}
+
+.site-interior .career-list-job-card:is(:hover, :focus-within) {
+  border-color: var(--color-accent);
+}
+
+.site-interior .cta-banner {
+  background: var(--color-accent-soft);
+  border-color: var(--color-border);
+  border-radius: var(--site-card-radius);
+}
+.site-interior .cta-banner :is(.cta-banner-title, .cta-banner-desc, .cta-banner-title-highlight) {
+  color: var(--color-text);
+}
+.site-interior .cta-banner .cta-icon-center { background: var(--color-surface); }
+.site-interior .cta-banner .cta-banner-phone-link {
+  border-radius: 99px;
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.interior-rule {
+  background-image: linear-gradient(115deg, transparent 47%, rgba(var(--accent-rgb), .075) 47.2%, transparent 47.5%, transparent 51%, rgba(var(--accent-rgb), .075) 51.2%, transparent 51.5%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .site-interior [data-scroll-enter] {
+    animation: site-enter .48s cubic-bezier(.22, 1, .36, 1);
+  }
+  .site-interior :is(.prop-list-card, .services-grid-card, .award-card, .pkg-card, .teams-grid-card, .gallery-portfolio-card, .brochure-list-card, .career-list-job-card, .partner-logo-box) {
+    transition: translate 300ms ease, border-color 300ms ease;
+  }
+  .site-interior :is(.prop-list-card, .services-grid-card, .award-card, .pkg-card, .teams-grid-card, .gallery-portfolio-card, .brochure-list-card, .partner-logo-box):is(:hover, :focus-within) {
+    translate: 0 -4px;
+    border-color: var(--color-accent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+:root :where(
+  button:not([data-button-motion]), input:is([type="button"], [type="reset"], [type="submit"]),
+  summary, [role="button"],
+  a[href]:is(.button-hover, .button-motion, .btn-primary, .btn-secondary, .btn-rounded, .cta-banner-phone-link)
+):not(:disabled, [aria-disabled="true"]):is(:hover, :focus-visible) {
+  background-color: var(--color-accent-hover);
+  border-color: var(--color-accent-hover);
+  color: var(--color-on-accent);
+}
+
+:root :where(
+  button:not([data-button-motion="card"]), input:is([type="button"], [type="reset"], [type="submit"]),
+  summary, [role="button"],
+  a[href]:is(.button-hover, .button-motion, .btn-primary, .btn-secondary, .btn-rounded, .cta-banner-phone-link),
+  article:has(> button[data-button-motion="card"])
+):not(:disabled, [aria-disabled="true"]):is(:hover, :focus-visible) {
+  box-shadow: 0 10px 15px -3px rgb(0 0 0 / .1), 0 4px 6px -4px rgb(0 0 0 / .1);
+}
+
+:where(a, button):not(:disabled, [aria-disabled="true"]):is(:hover, :focus-visible) > .button-icon {
+  background-color: var(--color-on-accent);
+  color: var(--color-accent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .button-icon {
+    transition: background-color 300ms ease, color 300ms ease;
+  }
+
+  :where(.button-hover, .btn-primary, .btn-secondary, .btn-rounded) :is(.lucide-arrow-up-right, .button-arrow) {
+    transition: translate 300ms ease;
+  }
+
+  :where(.button-hover, .btn-primary, .btn-secondary, .btn-rounded):not(:disabled, [aria-disabled="true"]):is(:hover, :focus-visible) :is(.lucide-arrow-up-right, .button-arrow) {
+    translate: 2px -2px;
+  }
+
+  :root :where(
+    button:not([data-button-motion="card"]), input:is([type="button"], [type="reset"], [type="submit"]),
+    summary, [role="button"], a[href]:is(.button-hover, .button-motion, .inline-flex, .bg-accent, [class*="btn-"], .cta-banner-phone-link),
+    article:has(> button[data-button-motion="card"])
+  ) {
+    transition-property: translate, scale, background-color, border-color, color, box-shadow, opacity;
+    transition-duration: 300ms;
+    transition-timing-function: cubic-bezier(.22, 1, .36, 1);
+  }
+
+  @media (hover: hover) {
+    :where(
+      button:not([data-button-motion="card"]), input:is([type="button"], [type="reset"], [type="submit"]),
+      summary, [role="button"], a[href]:is(.button-hover, .button-motion, .inline-flex, .bg-accent, [class*="btn-"], .cta-banner-phone-link),
+      article:has(> button[data-button-motion="card"])
+    ):not(:disabled, [aria-disabled="true"]):hover {
+      translate: 0 var(--button-lift, -2px);
+    }
+  }
+
+  :where(
+    button:not([data-button-motion="card"]), input:is([type="button"], [type="reset"], [type="submit"]),
+    summary, [role="button"], a[href]:is(.button-hover, .button-motion, .inline-flex, .bg-accent, [class*="btn-"], .cta-banner-phone-link)
+  ):not(:disabled, [aria-disabled="true"]):is(:active, :focus-visible),
+  article:has(> button[data-button-motion="card"]:is(:active, :focus-visible)) {
+    translate: 0 var(--button-lift, -2px);
+  }
+
+  :where(
+    button:not([data-button-motion="card"]), input:is([type="button"], [type="reset"], [type="submit"]),
+    summary, [role="button"], a[href]:is(.button-hover, .button-motion, .inline-flex, .bg-accent, [class*="btn-"], .cta-banner-phone-link)
+  ):not(:disabled, [aria-disabled="true"]):active,
+  article:has(> button[data-button-motion="card"]:active) {
+    translate: 0 0;
+    scale: var(--button-press, .97);
+    transition-duration: 85ms;
+  }
+
+  [data-button-motion="photo"], article:has(> button[data-button-motion="card"]) {
+    --button-lift: -1px;
+    --button-press: .99;
+  }
+}
+
+@keyframes site-enter {
+  from { opacity: .72; translate: 0 12px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+

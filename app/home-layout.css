@@ -1,0 +1,520 @@
+.home-arrival { position: relative; isolation: isolate; }
+.home-arrival-image { position: absolute; inset: 0; overflow: hidden; z-index: -1; background: var(--site-plum); }
+.home-arrival-photo { position: absolute; inset: 0; }
+.home-arrival-image::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #21182ee8, #21182e45 65%, #21182e15); }
+.home-arrival-stage { display: flex; align-items: end; justify-content: space-between; gap: 1rem; min-height: calc(100svh - var(--site-header-height)); overflow: clip; padding-block: 4rem; color: white; }
+.home-arrival-title { min-width: 0; }
+.home-arrival-copy-stack { display: grid; align-items: end; }
+.home-arrival-copy { grid-area: 1 / 1; }
+.home-arrival-title h1 { max-width: 12ch; font: 400 clamp(2.75rem, min(8.3vw, 15svh), 8rem)/.86 var(--font-display); letter-spacing: -.035em; text-wrap: balance; overflow-wrap: anywhere; }
+.home-arrival-title p { max-width: 38ch; margin-top: 1.5rem; }
+.home-arrival-controls { display: flex; flex: none; gap: .5rem; }
+.home-arrival-controls button { display: grid; width: 3rem; height: 3rem; place-items: center; border: 1px solid #fff9; background: #30233ec9; border-radius: 50%; color: white; }
+
+.home-content {
+  --home-ink: var(--site-plum-ink);
+  --home-muted: var(--site-muted);
+  --home-accent: var(--site-violet);
+  --home-line: var(--site-lavender-line);
+  --home-paper: var(--site-cream);
+  --home-lavender: var(--site-lavender);
+  background: var(--home-paper);
+  color: var(--home-ink);
+}
+
+.home-content .section-heading {
+  font: 400 var(--site-section-heading-size)/.93 var(--font-display);
+  letter-spacing: -.035em;
+}
+
+.home-content :is(a, button):focus-visible {
+  outline-color: var(--home-accent);
+}
+
+.home-chapter-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  margin-bottom: clamp(1.5rem, 3.5vw, 3rem);
+}
+
+.home-chapter-header p {
+  margin-top: .7rem;
+  color: var(--home-muted);
+}
+
+.home-text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  width: fit-content;
+  max-width: 100%;
+  padding: .55rem .95rem;
+  border: 1px solid currentColor;
+  border-radius: 99px;
+  color: var(--home-accent);
+  font-size: .875rem;
+  font-weight: 750;
+  text-decoration: none;
+  transition: background-color .2s ease, color .2s ease;
+}
+
+.home-text-link:is(:hover, :focus-visible) {
+  border-color: var(--home-accent);
+  background-color: var(--home-accent);
+  color: var(--home-link-on-fill, #fff);
+  text-decoration: none;
+}
+
+.home-text-link svg {
+  flex: none;
+}
+
+.home-label {
+  color: var(--home-accent);
+  font-size: .72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+
+.home-listings {
+  scroll-margin-top: 5rem;
+}
+
+.home-service-index,
+.home-quotes,
+.home-journal-index,
+.home-journey-steps {
+  display: grid;
+  gap: 1rem;
+}
+
+.home-journal-index a {
+  border: 1px solid var(--home-line);
+  border-radius: 1rem;
+  background: #fff;
+}
+
+.home-advisory-photo,
+.home-agency-photo,
+.home-journal-thumbnail {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background: var(--home-line);
+}
+
+.home-content a:hover h3 {
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
+
+.home-service-index h3,
+.home-journal-index h3,
+.home-journey-steps h3 {
+  font: 400 clamp(1.6rem, 2.7vw, 2.4rem)/1.06 var(--font-display);
+}
+
+.home-advisory {
+  --home-accent: #ecdafa;
+  --home-link-on-fill: var(--site-plum);
+  background: var(--site-plum);
+  color: #fffaf5;
+}
+
+.home-advisory-layout,
+.home-agency {
+  display: grid;
+  gap: clamp(1.75rem, 5vw, 5rem);
+}
+
+.home-advisory-intro .home-text-link {
+  margin-block: 1.15rem 1.75rem;
+}
+
+.home-advisory-photo {
+  aspect-ratio: 1.6;
+  border-radius: 1rem;
+}
+
+.home-service-card {
+  position: relative;
+  display: grid;
+  min-height: 14rem;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid #756584;
+  border-radius: 1rem;
+  background: var(--site-plum);
+  color: var(--site-cream);
+}
+
+.home-service-media,
+.home-service-overlay {
+  grid-area: 1 / 1;
+}
+
+.home-service-media {
+  position: relative;
+  display: grid;
+  align-items: end;
+  padding: 1rem 3.6rem 1rem 1rem;
+  isolation: isolate;
+}
+
+.home-service-media img {
+  z-index: -2;
+}
+
+.home-service-media::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(0deg, #21182ef5, transparent 75%);
+  content: "";
+}
+
+.home-service-name {
+  font: 400 clamp(1.6rem, 2.7vw, 2.4rem)/1.06 var(--font-display);
+}
+
+.home-service-overlay {
+  position: relative;
+  display: grid;
+  align-content: center;
+  padding: 1.2rem 3.6rem 1.2rem 1rem;
+  background: #3e2e4e;
+  opacity: 0;
+  transition: opacity .22s ease;
+}
+
+.home-service-card:is(:hover, :focus-visible) .home-service-overlay {
+  opacity: 1;
+}
+
+.home-content .home-service-card:hover h3 {
+  text-decoration: none;
+}
+
+.home-service-overlay p {
+  margin-top: .5rem;
+  color: #e1d7eb;
+  font-size: .9rem;
+}
+
+.home-service-arrow {
+  position: absolute;
+  right: .85rem;
+  bottom: .85rem;
+  box-sizing: content-box;
+  padding: .45rem;
+  border: 1px solid #ecdafa;
+  border-radius: 50%;
+  background: var(--site-plum);
+  color: #ecdafa;
+}
+
+@media (hover: none) {
+  .home-service-media {
+    min-height: 10rem;
+  }
+
+  .home-service-name {
+    display: none;
+  }
+
+  .home-service-overlay {
+    grid-area: 2 / 1;
+    opacity: 1;
+  }
+}
+
+.home-agency-photo {
+  min-height: 16rem;
+  aspect-ratio: 1.18;
+  border-radius: 2rem .85rem 2rem .85rem;
+}
+
+.home-agency-copy > p {
+  margin-block: 1rem 1.25rem;
+  max-width: 48ch;
+  color: var(--home-muted);
+}
+
+.home-agency dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 1.5rem;
+  gap: .6rem;
+}
+
+.home-agency dl div {
+  display: flex;
+  flex-direction: column-reverse;
+  padding: .9rem;
+  border-radius: .7rem;
+  background: var(--home-lavender);
+}
+
+.home-agency dd {
+  color: var(--home-accent);
+  font: 400 clamp(2.2rem, 5vw, 3.4rem)/1 var(--font-display);
+}
+
+.home-agency dt {
+  font-size: .8rem;
+  font-weight: 750;
+}
+
+.home-journey {
+  background: var(--home-lavender);
+}
+
+.home-journey-steps li {
+  display: grid;
+  align-items: end;
+  isolation: isolate;
+  min-height: clamp(18rem, 29vw, 25rem);
+  border: 1px solid var(--home-line);
+  border-radius: 1rem;
+  background: var(--site-plum);
+  color: var(--site-cream);
+}
+
+.home-journey-steps li > img {
+  z-index: -1;
+}
+
+.home-journey-caption {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: .75rem;
+  padding: 4rem clamp(1.2rem, 2vw, 1.9rem) 1.35rem clamp(1rem, 2vw, 1.6rem);
+  background: linear-gradient(to bottom, transparent, #21182ee8 3.6rem, #21182e 100%);
+}
+
+.home-journey-badge {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--home-accent);
+  color: #fff;
+  font-weight: 800;
+}
+
+.home-journey-steps p {
+  margin-top: .4rem;
+  color: #f1e8f8;
+  font-size: .9rem;
+}
+
+.home-quotes figure {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding: clamp(1.25rem, 2.7vw, 2.5rem);
+  border: 1px solid #e3cfc4;
+  border-radius: 1rem;
+  background: #f7ebe3;
+}
+
+.home-quotes blockquote {
+  font: 400 clamp(1.4rem, 2.3vw, 2rem)/1.18 var(--font-display);
+}
+
+.home-quotes figcaption {
+  padding-top: .8rem;
+  border-top: 1px solid #d8bfb2;
+  font-size: .86rem;
+  font-weight: 800;
+}
+
+.home-quotes figcaption span {
+  display: block;
+  color: var(--home-muted);
+  font-weight: 500;
+}
+
+.home-journal {
+  background: var(--home-lavender);
+}
+
+.home-journal-index a {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.home-journal-thumbnail {
+  aspect-ratio: 1.65;
+  border-radius: calc(1rem - 1px) calc(1rem - 1px) 0 0;
+}
+
+.home-journal-caption {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: .75rem;
+  padding: clamp(1rem, 2vw, 1.5rem);
+}
+
+.home-journal-caption > svg {
+  color: var(--home-accent);
+}
+
+.home-journal-caption h3 {
+  margin-block: .35rem;
+}
+
+.home-journal-caption p:not(.home-label) {
+  color: var(--home-muted);
+  font-size: .9rem;
+}
+
+@media (max-width: 599px) {
+  .home-arrival-stage {
+    align-items: start;
+    flex-direction: column;
+    justify-content: end;
+    padding-bottom: 3rem;
+  }
+}
+
+@media (min-width: 600px) {
+  .home-journey-steps,
+  .home-journal-index,
+  .home-service-index {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 800px) {
+  .home-advisory-layout,
+  .home-agency {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .home-agency {
+    align-items: center;
+  }
+
+  .home-advisory-layout {
+    grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  }
+
+  .home-journey-steps,
+  .home-quotes,
+  .home-journal-index {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+
+.home-listing-grid {
+  display: grid;
+  grid-auto-rows: 1fr;
+  gap: 1rem;
+}
+
+.home-property-card {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: end;
+  min-height: 16rem;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 1rem;
+  background: var(--site-plum);
+  color: #fff;
+}
+
+.home-property-card::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  content: "";
+  background: linear-gradient(0deg, #21182ef5, #21182e8c 45%, transparent 80%);
+}
+
+.home-property-card img {
+  z-index: -2;
+}
+
+.home-property-details {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  width: 100%;
+  gap: .65rem;
+  padding: clamp(1rem, 2vw, 2rem);
+}
+
+.home-property-details h3 {
+  margin-block: .2rem;
+  font: 400 clamp(1.8rem, 2.8vw, 2.6rem)/1 var(--font-display);
+}
+
+.home-property-details p {
+  font-size: .875rem;
+  font-weight: 700;
+}
+
+.home-property-details svg {
+  box-sizing: content-box;
+  padding: .55rem;
+  border: 1px solid #ffffffa8;
+  border-radius: 50%;
+}
+
+@media (min-width: 600px) {
+  .home-listing-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: auto;
+  }
+
+  .home-listing-grid > :first-child {
+    grid-column: 1 / -1;
+  }
+
+  .home-listing-grid > :first-child .home-property-card {
+    min-height: 23rem;
+  }
+}
+
+@media (min-width: 800px) and (min-height: 550px) {
+  .home-advisory-intro {
+    position: sticky;
+    top: calc(var(--site-header-height) + 1.25rem);
+  }
+
+  .home-advisory-intro .section-heading {
+    font-size: clamp(2.75rem, min(5vw, 10svh), 5rem);
+  }
+
+  .home-advisory-photo {
+    max-height: 33svh;
+  }
+}
+
+@media (min-width: 1000px) {
+  .home-listing-grid {
+    grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr));
+  }
+
+  .home-listing-grid > :first-child {
+    grid-area: 1 / 1 / span 2 / 2;
+  }
+
+  .home-listing-grid > :first-child h3 {
+    font-size: clamp(2.6rem, 4vw, 4.5rem);
+  }
+}
