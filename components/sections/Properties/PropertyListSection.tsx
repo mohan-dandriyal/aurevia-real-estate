@@ -16,14 +16,14 @@ export default function PropertyListSection({ data }: { data: PropertyCatalogDat
   return (
     <div className="min-w-0">
       <Stagger key={page} as="ul" className="catalog-results-list" gap={0.09} amount={0.05}>
-        {visible.map((property, index) => (
+        {visible.map((property) => (
           <StaggerItem as="li" key={property.id} lift sheen>
             <Link href={`${ui.detailBasePath}/${property.id}`} className="prop-list-card catalog-result group">
               <div className="catalog-result-image relative overflow-hidden bg-bg-alt">
                 <div className="absolute inset-0 motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:scale-[1.08]">
                   <HomeImage
                     src={property.image}
-                    sizes={index === 0 ? "(max-width: 959px) 95vw, 60vw" : "(max-width: 639px) 95vw, 45vw"}
+                    sizes="(max-width: 639px) 95vw, 48vw"
                   />
                 </div>
                 <span className="catalog-result-price">{property.price}</span>

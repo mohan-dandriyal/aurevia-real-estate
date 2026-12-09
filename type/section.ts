@@ -645,6 +645,7 @@ export interface GalleryData {
       previousFullscreenLabel: string;
       nextFullscreenLabel: string;
       closeGalleryLabel: string;
+      thumbLabel: string;
       fullscreenAlt: string;
       previousLabel: string;
       nextLabel: string;
@@ -652,23 +653,6 @@ export interface GalleryData {
       subtitle: string;
       title: string;
       description: string;
-    };
-  }
-
-export interface PackageData {
-    packages: Array<{
-      name: string;
-      price: number;
-      recommended: boolean;
-      features: string[];
-    }>;
-    ui: {
-      priceFormat: string;
-      periodSuffix: string;
-      subtitle: string;
-      title: string;
-      chooseText: string;
-      chooseUrl: string;
     };
   }
 
@@ -721,6 +705,29 @@ export interface PropertyCatalogData {
       daysOnMarket: string;
       pricePerSqft: string;
       monthlyPayment: string;
+      propertyRef: string;
+      propertyType: string;
+      status: string;
+      yearBuilt: number;
+      lotSize: string;
+      floors: number;
+      garage: string;
+      heating: string;
+      cooling: string;
+      amenities: string[];
+      nearby: Array<{
+        category: string;
+        name: string;
+        distance: string;
+      }>;
+      addressDetails: {
+        street: string;
+        neighborhood: string;
+        city: string;
+        state: string;
+        zip: string;
+        country: string;
+      };
     }>;
     ui: {
       singularLabel: string;
@@ -760,6 +767,31 @@ export interface PropertyDetailContentData {
     bedsLabel: string;
     bathsLabel: string;
     mapFallbackLabel: string;
+    tabsLabel: string;
+    tabs: {
+      overview: string;
+      details: string;
+      amenities: string;
+      nearby: string;
+      address: string;
+    };
+    overviewHeading: string;
+    detailsHeading: string;
+    amenitiesHeading: string;
+    nearbyHeading: string;
+    addressHeading: string;
+    detailLabels: Record<
+      | "propertyRef" | "propertyType" | "status" | "price" | "sqft" | "lotSize" | "beds"
+      | "baths" | "floors" | "yearBuilt" | "garage" | "heating" | "cooling",
+      string
+    >;
+    addressLabels: Record<"street" | "neighborhood" | "city" | "state" | "zip" | "country", string>;
+    galleryOpenLabel: string;
+    viewAllPhotosLabel: string;
+    lightboxLabel: string;
+    closeLabel: string;
+    prevLabel: string;
+    nextLabel: string;
   }
 
 export interface PropertyDetailHeroData {
@@ -991,7 +1023,6 @@ export type BrochureItem = BrochureData["brochures"][number];
 export type CareerItem = CareerJobsData["careers"][number];
 export type FaqItem = FaqData["faqs"][number];
 export type GalleryItem = GalleryData["portfolio"][number];
-export type PackageItem = PackageData["packages"][number];
 export type PartnerItem = PartnerData["partners"][number];
 export type LegalTerm = LegalVariant["terms"][number];
 export type PropertyItem = PropertyCatalogData["properties"][number];

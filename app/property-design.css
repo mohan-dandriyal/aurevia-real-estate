@@ -432,7 +432,7 @@
 }
 
 @media (min-width: 1200px) {
-  .catalog-results-list, .service-directory-links { grid-template-columns: repeat(3, minmax(0,1fr)); }
+  .service-directory-links { grid-template-columns: repeat(3, minmax(0,1fr)); }
 }
 
 :root {
@@ -464,19 +464,11 @@
 
 @media (min-width: 960px) {
   .catalog-results-list, .service-directory-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .catalog-results-list:has(> :nth-child(3)) > :first-child { grid-column: 1 / -1; }
-  .catalog-results-list:has(> :nth-child(3)) > :first-child .catalog-result {
-    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
-    grid-template-rows: 1fr;
-  }
-  .catalog-results-list:has(> :nth-child(3)) > :first-child .catalog-result-image {
-    aspect-ratio: auto;
-    min-height: 18rem;
-    border-radius: var(--site-card-radius) 0 0 var(--site-card-radius);
-  }
-  .catalog-results-list:has(> :nth-child(3)) > :first-child .catalog-result-copy {
-    padding: clamp(1.5rem, 4vw, 4rem);
-  }
+}
+
+/* Properties page: always two equal cards per row from tablet up */
+@media (min-width: 640px) {
+  .catalog-results-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 .work-process-section {

@@ -23,7 +23,7 @@ export default async function PropertyDetail({
         property={property}
         data={sections.PropertyDetailHero.variants.PropertyDetailHeroSection}
       />
-      <PropertyDetailGallerySection property={property} photoLabel={detail.galleryPhotoLabel} />
+      <PropertyDetailGallerySection property={property} data={detail} />
       <PageBody className={editorialGrid}>
         <PropertyDetailContentSection
           property={property}

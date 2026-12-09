@@ -99,10 +99,6 @@
                   "url": "/brochure"
                 },
                 {
-                  "label": "Pricing Packages",
-                  "url": "/package"
-                },
-                {
                   "label": "FAQs",
                   "url": "/faq"
                 }
@@ -212,10 +208,6 @@
             {
               "label": "Brochure",
               "url": "/brochure"
-            },
-            {
-              "label": "Pricing Packages",
-              "url": "/package"
             },
             {
               "label": "Our Team",
@@ -789,18 +781,6 @@
                 {
                   "key": "MemberProfile",
                   "component": "TeamDetail"
-                }
-              ]
-            },
-            "package": {
-              "components": [
-                {
-                  "key": "PageBanner",
-                  "component": "RealEstatePackagePageBanner1"
-                },
-                {
-                  "key": "PricingPackages",
-                  "component": "PricingPackages"
                 }
               ]
             },
@@ -1879,13 +1859,76 @@
                   "sqft": 3500,
                   "address": "Riverdale, Bronx, New York, USA",
                   "gallery": [
+                    "/images/real-estate/villa-brochure.webp",
                     "/images/real-estate/villa-open-plan-interior.webp",
+                    "/images/properties/modern-villa-bedroom.webp",
                     "/images/real-estate/villa-pool-terrace.webp"
                   ],
-                  "description": "Explore a four-bedroom villa with generous living areas and space for entertaining. Ask the property team to confirm availability, current pricing, and viewing arrangements.",
+                  "description": "A contemporary four-bedroom villa set on a landscaped plot in Riverdale. The ground floor opens onto a sun terrace and private pool through full-height glazing, with a chef's kitchen and dining area designed for entertaining.\n\nUpstairs, the principal suite has a walk-in wardrobe and spa-style bathroom, and three further bedrooms share two bathrooms. A dedicated home office, smart-home controls and a two-car garage complete the home.\n\nAsk the Aurevia team to confirm availability, current pricing and viewing times.",
                   "daysOnMarket": "124 Days",
                   "pricePerSqft": "$343",
-                  "monthlyPayment": "Contact for estimate"
+                  "monthlyPayment": "Contact for estimate",
+                  "propertyRef": "AUR-NY-1021",
+                  "propertyType": "Detached Villa",
+                  "status": "For Sale",
+                  "yearBuilt": 2021,
+                  "lotSize": "0.45 acres",
+                  "floors": 2,
+                  "garage": "2-car garage",
+                  "heating": "Radiant floor heating",
+                  "cooling": "Central air conditioning",
+                  "amenities": [
+                    "Private swimming pool",
+                    "Sun terrace",
+                    "Open-plan chef's kitchen",
+                    "Floor-to-ceiling windows",
+                    "Landscaped garden",
+                    "Smart-home system",
+                    "Home office",
+                    "Walk-in wardrobe",
+                    "Two-car garage",
+                    "Security system"
+                  ],
+                  "nearby": [
+                    {
+                      "category": "school",
+                      "name": "Riverdale Community School",
+                      "distance": "0.8 mi"
+                    },
+                    {
+                      "category": "hospital",
+                      "name": "Northside Medical Center",
+                      "distance": "2.4 mi"
+                    },
+                    {
+                      "category": "transit",
+                      "name": "Riverdale Train Station",
+                      "distance": "0.6 mi"
+                    },
+                    {
+                      "category": "park",
+                      "name": "Hudson Riverside Park",
+                      "distance": "1.1 mi"
+                    },
+                    {
+                      "category": "shopping",
+                      "name": "Riverdale Avenue Shops",
+                      "distance": "0.5 mi"
+                    },
+                    {
+                      "category": "restaurant",
+                      "name": "Neighbourhood cafés & dining",
+                      "distance": "0.4 mi"
+                    }
+                  ],
+                  "addressDetails": {
+                    "street": "Shared when you book a viewing",
+                    "neighborhood": "Riverdale",
+                    "city": "Bronx, New York",
+                    "state": "New York",
+                    "zip": "10471",
+                    "country": "United States"
+                  }
                 },
                 {
                   "id": "luxury-apartment",
@@ -1898,14 +1941,76 @@
                   "sqft": 2100,
                   "address": "Century City, Los Angeles, California, USA",
                   "gallery": [
+                    "/images/properties/luxury-apartment-living.webp",
                     "/images/real-estate/apartment-limestone-lounge.webp",
-                    "/images/real-estate/apartment-bedroom.webp",
-                    "/images/real-estate/apartment-dining.webp"
+                    "/images/real-estate/apartment-dining.webp",
+                    "/images/real-estate/apartment-bedroom.webp"
                   ],
-                  "description": "A three-bedroom apartment for buyers who want an urban base and modern interiors. Ask the property team to confirm availability, current pricing, and viewing arrangements.",
+                  "description": "A three-bedroom apartment in a full-service Century City building, with bright living spaces, a limestone fireplace lounge and a separate dining room.\n\nThe principal bedroom has an en-suite bathroom and city views. Residents have access to a concierge, fitness centre, rooftop terrace and secure underground parking.\n\nAsk the Aurevia team to confirm availability, current pricing and viewing times.",
                   "daysOnMarket": "124 Days",
                   "pricePerSqft": "$405",
-                  "monthlyPayment": "Contact for estimate"
+                  "monthlyPayment": "Contact for estimate",
+                  "propertyRef": "AUR-LA-2045",
+                  "propertyType": "Apartment",
+                  "status": "For Sale",
+                  "yearBuilt": 2018,
+                  "lotSize": "N/A (condominium)",
+                  "floors": 1,
+                  "garage": "2 underground spaces",
+                  "heating": "Forced air",
+                  "cooling": "Central air conditioning",
+                  "amenities": [
+                    "24-hour concierge",
+                    "Fitness centre",
+                    "Rooftop terrace",
+                    "Fireplace lounge",
+                    "Separate dining room",
+                    "En-suite principal bedroom",
+                    "In-unit laundry",
+                    "Secure underground parking",
+                    "Elevator access",
+                    "Pet friendly"
+                  ],
+                  "nearby": [
+                    {
+                      "category": "shopping",
+                      "name": "Century City Shopping Centre",
+                      "distance": "0.3 mi"
+                    },
+                    {
+                      "category": "school",
+                      "name": "Westside Elementary School",
+                      "distance": "0.9 mi"
+                    },
+                    {
+                      "category": "hospital",
+                      "name": "Westside Medical Center",
+                      "distance": "1.6 mi"
+                    },
+                    {
+                      "category": "transit",
+                      "name": "Metro bus rapid line",
+                      "distance": "0.2 mi"
+                    },
+                    {
+                      "category": "park",
+                      "name": "Roxbury Park",
+                      "distance": "1.0 mi"
+                    },
+                    {
+                      "category": "restaurant",
+                      "name": "Avenue of the Stars dining",
+                      "distance": "0.3 mi"
+                    }
+                  ],
+                  "addressDetails": {
+                    "street": "Shared when you book a viewing",
+                    "neighborhood": "Century City",
+                    "city": "Los Angeles",
+                    "state": "California",
+                    "zip": "90067",
+                    "country": "United States"
+                  }
                 },
                 {
                   "id": "cozy-cottage",
@@ -1919,12 +2024,73 @@
                   "address": "Hyde Park, Austin, Texas, USA",
                   "gallery": [
                     "/images/real-estate/cottage-porch.webp",
+                    "/images/properties/cozy-cottage-living.webp",
+                    "/images/properties/cozy-cottage-sitting-room.webp",
                     "/images/real-estate/cottage-bedroom.webp"
                   ],
-                  "description": "A two-bedroom retreat with a smaller footprint and a relaxed residential setting. Ask the property team to confirm availability, current pricing, and viewing arrangements.",
+                  "description": "A charming two-bedroom cottage on a quiet, tree-lined street in Hyde Park. A covered front porch leads into a light-filled living room with original wood floors and a cosy sitting area.\n\nThe updated kitchen opens to a fenced back garden, ideal for relaxing or growing your own produce. A low-maintenance home that suits first-time buyers, downsizers or a rental investment.\n\nAsk the Aurevia team to confirm availability, current pricing and viewing times.",
                   "daysOnMarket": "124 Days",
                   "pricePerSqft": "$375",
-                  "monthlyPayment": "Contact for estimate"
+                  "monthlyPayment": "Contact for estimate",
+                  "propertyRef": "AUR-TX-3108",
+                  "propertyType": "Cottage",
+                  "status": "For Sale",
+                  "yearBuilt": 1948,
+                  "lotSize": "0.18 acres",
+                  "floors": 1,
+                  "garage": "Driveway parking",
+                  "heating": "Gas furnace",
+                  "cooling": "Central air conditioning",
+                  "amenities": [
+                    "Covered front porch",
+                    "Original hardwood floors",
+                    "Updated kitchen",
+                    "Fenced back garden",
+                    "Storage shed",
+                    "Ceiling fans",
+                    "Washer & dryer hookups",
+                    "Mature trees"
+                  ],
+                  "nearby": [
+                    {
+                      "category": "school",
+                      "name": "Hyde Park Elementary School",
+                      "distance": "0.4 mi"
+                    },
+                    {
+                      "category": "park",
+                      "name": "Shipe Park",
+                      "distance": "0.3 mi"
+                    },
+                    {
+                      "category": "shopping",
+                      "name": "Duval Street grocers",
+                      "distance": "0.5 mi"
+                    },
+                    {
+                      "category": "hospital",
+                      "name": "Central Austin Medical Center",
+                      "distance": "1.8 mi"
+                    },
+                    {
+                      "category": "transit",
+                      "name": "Guadalupe bus route",
+                      "distance": "0.4 mi"
+                    },
+                    {
+                      "category": "restaurant",
+                      "name": "Local cafés & bakeries",
+                      "distance": "0.3 mi"
+                    }
+                  ],
+                  "addressDetails": {
+                    "street": "Shared when you book a viewing",
+                    "neighborhood": "Hyde Park",
+                    "city": "Austin",
+                    "state": "Texas",
+                    "zip": "78751",
+                    "country": "United States"
+                  }
                 },
                 {
                   "id": "penthouse-suite",
@@ -1937,14 +2103,76 @@
                   "sqft": 5000,
                   "address": "Brickell, Miami, Florida, USA",
                   "gallery": [
-                    "/images/real-estate/penthouse-bedroom.webp",
                     "/images/real-estate/penthouse-reading-area.webp",
-                    "/images/real-estate/penthouse-kitchen.webp"
+                    "/images/real-estate/penthouse-kitchen.webp",
+                    "/images/real-estate/penthouse-bedroom.webp",
+                    "/images/properties/penthouse-bathroom.webp"
                   ],
-                  "description": "An expansive penthouse with room for hosting and an outdoor living area. Ask the property team to confirm availability, current pricing, and viewing arrangements.",
+                  "description": "A five-bedroom penthouse occupying the top floor of a Brickell tower, with a wraparound terrace and panoramic views over the skyline and Biscayne Bay.\n\nInside, an open kitchen with island seating flows into living and reading areas. Each bedroom has its own bathroom, and the principal suite includes a spa bathroom with freestanding tub. A private elevator opens directly into the residence.\n\nAsk the Aurevia team to confirm availability, current pricing and viewing times.",
                   "daysOnMarket": "124 Days",
                   "pricePerSqft": "$500",
-                  "monthlyPayment": "Contact for estimate"
+                  "monthlyPayment": "Contact for estimate",
+                  "propertyRef": "AUR-FL-4012",
+                  "propertyType": "Penthouse",
+                  "status": "For Sale",
+                  "yearBuilt": 2020,
+                  "lotSize": "N/A (condominium)",
+                  "floors": 1,
+                  "garage": "3 reserved spaces + valet",
+                  "heating": "Electric heat pump",
+                  "cooling": "Central air conditioning",
+                  "amenities": [
+                    "Wraparound terrace",
+                    "Panoramic city & bay views",
+                    "Private elevator entry",
+                    "Open kitchen with island",
+                    "Spa bathroom",
+                    "Wine storage",
+                    "Building pool & spa",
+                    "Valet parking",
+                    "24-hour security",
+                    "Fitness centre"
+                  ],
+                  "nearby": [
+                    {
+                      "category": "shopping",
+                      "name": "Brickell City Centre",
+                      "distance": "0.4 mi"
+                    },
+                    {
+                      "category": "transit",
+                      "name": "Brickell Metrorail Station",
+                      "distance": "0.5 mi"
+                    },
+                    {
+                      "category": "park",
+                      "name": "Bayfront waterfront park",
+                      "distance": "0.7 mi"
+                    },
+                    {
+                      "category": "hospital",
+                      "name": "Downtown Miami Medical Center",
+                      "distance": "1.5 mi"
+                    },
+                    {
+                      "category": "school",
+                      "name": "Brickell International School",
+                      "distance": "0.9 mi"
+                    },
+                    {
+                      "category": "restaurant",
+                      "name": "Brickell restaurants & bars",
+                      "distance": "0.2 mi"
+                    }
+                  ],
+                  "addressDetails": {
+                    "street": "Shared when you book a viewing",
+                    "neighborhood": "Brickell",
+                    "city": "Miami",
+                    "state": "Florida",
+                    "zip": "33131",
+                    "country": "United States"
+                  }
                 },
                 {
                   "id": "suburban-home",
@@ -1957,14 +2185,74 @@
                   "sqft": 2800,
                   "address": "Beverly, Chicago, Illinois, USA",
                   "gallery": [
-                    "/images/real-estate/suburban-kitchen.webp",
                     "/images/real-estate/suburban-living-room.webp",
+                    "/images/real-estate/suburban-kitchen.webp",
+                    "/images/real-estate/home-buying-dining-room.webp",
                     "/images/real-estate/suburban-bedroom.webp"
                   ],
-                  "description": "A four-bedroom residence with flexible space for family life and working from home. Ask the property team to confirm availability, current pricing, and viewing arrangements.",
+                  "description": "A spacious four-bedroom family home in Beverly with a welcoming living room, a modern kitchen with breakfast bar and a separate dining room for family meals.\n\nThe upper floor has four bedrooms and two bathrooms, and a ground-floor study works well as a home office. Outside there is a private back garden and an attached two-car garage.\n\nAsk the Aurevia team to confirm availability, current pricing and viewing times.",
                   "daysOnMarket": "124 Days",
                   "pricePerSqft": "$214",
-                  "monthlyPayment": "Contact for estimate"
+                  "monthlyPayment": "Contact for estimate",
+                  "propertyRef": "AUR-IL-5230",
+                  "propertyType": "Single-Family Home",
+                  "status": "For Sale",
+                  "yearBuilt": 2008,
+                  "lotSize": "0.25 acres",
+                  "floors": 2,
+                  "garage": "Attached 2-car garage",
+                  "heating": "Gas forced air",
+                  "cooling": "Central air conditioning",
+                  "amenities": [
+                    "Modern kitchen with breakfast bar",
+                    "Separate dining room",
+                    "Ground-floor study",
+                    "Private back garden",
+                    "Patio",
+                    "Attached two-car garage",
+                    "Finished basement",
+                    "Laundry room"
+                  ],
+                  "nearby": [
+                    {
+                      "category": "school",
+                      "name": "Beverly Elementary School",
+                      "distance": "0.5 mi"
+                    },
+                    {
+                      "category": "park",
+                      "name": "Ridge Park",
+                      "distance": "0.6 mi"
+                    },
+                    {
+                      "category": "transit",
+                      "name": "Metra Rock Island station",
+                      "distance": "0.7 mi"
+                    },
+                    {
+                      "category": "shopping",
+                      "name": "Western Avenue shops",
+                      "distance": "0.8 mi"
+                    },
+                    {
+                      "category": "hospital",
+                      "name": "Southwest Community Hospital",
+                      "distance": "2.2 mi"
+                    },
+                    {
+                      "category": "restaurant",
+                      "name": "Family restaurants",
+                      "distance": "0.6 mi"
+                    }
+                  ],
+                  "addressDetails": {
+                    "street": "Shared when you book a viewing",
+                    "neighborhood": "Beverly",
+                    "city": "Chicago",
+                    "state": "Illinois",
+                    "zip": "60643",
+                    "country": "United States"
+                  }
                 }
               ],
               "ui": {
@@ -2334,7 +2622,8 @@
                 "nextPhotoLabel": "Next photo",
                 "previousFullscreenLabel": "Previous fullscreen photo",
                 "nextFullscreenLabel": "Next fullscreen photo",
-                "closeGalleryLabel": "Close gallery"
+                "closeGalleryLabel": "Close gallery",
+                "thumbLabel": "Show photo {number} of {total}"
               }
             }
           }
@@ -2861,10 +3150,6 @@
                       "url": "/brochure"
                     },
                     {
-                      "label": "Pricing Packages",
-                      "url": "/package"
-                    },
-                    {
                       "label": "FAQs",
                       "url": "/faq"
                     },
@@ -3025,57 +3310,6 @@
         "MemberProfile": {
           "variants": {
             "TeamDetail": {}
-          }
-        },
-        "PricingPackages": {
-          "variants": {
-            "PricingPackages": {
-              "packages": [
-                {
-                  "name": "Basic Package",
-                  "price": 99,
-                  "recommended": false,
-                  "features": [
-                    "Basic property listing",
-                    "Standard support",
-                    "Up to 5 images",
-                    "1 Month duration"
-                  ]
-                },
-                {
-                  "name": "Premium Package",
-                  "price": 199,
-                  "recommended": true,
-                  "features": [
-                    "Featured property listing",
-                    "Priority 24/7 support",
-                    "Unlimited images",
-                    "Virtual tours included",
-                    "6 Months duration"
-                  ]
-                },
-                {
-                  "name": "Enterprise Package",
-                  "price": 399,
-                  "recommended": false,
-                  "features": [
-                    "Top tier search placement",
-                    "Dedicated account manager",
-                    "Custom branding",
-                    "API access",
-                    "1 Year duration"
-                  ]
-                }
-              ],
-              "ui": {
-                "periodSuffix": "/Per Month",
-                "subtitle": "Pricing Package",
-                "title": "Our Real Estate Service Packages",
-                "chooseText": "CHOOSE PACKAGE",
-                "chooseUrl": "/contact",
-                "priceFormat": "${price}.00"
-              }
-            }
           }
         },
         "PartnerGrid": {
@@ -3609,21 +3843,6 @@
               ],
               "breadcrumbLabel": "Breadcrumb"
             },
-            "RealEstatePackagePageBanner1": {
-              "title": "Real Estate Service Packages",
-              "backgroundImageAlt": "",
-              "breadcrumbs": [
-                {
-                  "label": "Home",
-                  "url": "/"
-                },
-                {
-                  "label": "Real Estate Service Packages"
-                }
-              ],
-              "backgroundImage": "/images/real-estate/banners/packages.webp",
-              "breadcrumbLabel": "Breadcrumb"
-            },
             "RealEstatePartnersPageBanner1": {
               "title": "Our Partners",
               "backgroundImage": "/images/real-estate/property-partners.webp",
@@ -3800,14 +4019,14 @@
         "HistoryTabs": {
           "variants": {
             "HistoryTabsSection": {
-              "subtitle": "Why Choose Our Company",
-              "title": "Helping You Make Informed Property Decisions",
+              "subtitle": "Why Choose Us",
+              "title": "Why Buyers, Sellers and Investors Choose Aurevia",
               "defaultTab": "history",
               "tabs": [
                 {
                   "id": "history",
                   "label": "Company History",
-                  "image": "/hero_worker.webp"
+                  "image": "/images/real-estate/luxury-residence.webp"
                 },
                 {
                   "id": "mission",
@@ -3827,22 +4046,28 @@
               ],
               "timeline": [
                 {
-                  "date": "SEARCH",
-                  "title": "Property Search",
-                  "desc": "We help clients define their brief and shortlist properties that fit.",
-                  "image": "/images/real-estate/property-search.webp"
+                  "date": "Verified Listings",
+                  "title": "Every Property Checked",
+                  "desc": "We review title, pricing history and condition before a home reaches you, so your time goes only to properties worth viewing.",
+                  "image": "/images/real-estate/home-buying-checklist.webp"
                 },
                 {
-                  "date": "COMPARE",
-                  "title": "Market Research",
-                  "desc": "We compare listings, neighbourhoods, and ownership or tenancy costs.",
-                  "image": "/images/real-estate/new-build-survey.webp"
+                  "date": "Local Expertise",
+                  "title": "Advisors Who Know the Area",
+                  "desc": "Our team works in the neighbourhoods we cover and knows real sale prices, schools, transport and upcoming developments.",
+                  "image": "/images/real-estate/investment-neighborhood.webp"
                 },
                 {
-                  "date": "VIEW",
-                  "title": "Viewings and Follow-Up",
-                  "desc": "We coordinate viewings and record questions for the next stage.",
-                  "image": "/images/real-estate/property-viewing.webp"
+                  "date": "Honest Advice",
+                  "title": "Transparent, Data-Led Pricing",
+                  "desc": "Recommendations are based on market evidence, not commission. You see the comparables and we negotiate firmly on your behalf.",
+                  "image": "/images/real-estate/real-estate-planning-meeting.webp"
+                },
+                {
+                  "date": "End-to-End Support",
+                  "title": "One Advisor, Start to Keys",
+                  "desc": "A dedicated advisor guides you through search, offers, paperwork and handover, and stays available after you move in.",
+                  "image": "/images/real-estate/property-buying-key-handover.webp"
                 }
               ],
               "ui": {
@@ -4158,7 +4383,49 @@
               "bathsLabel": "Baths",
               "mapFallbackLabel": "Property location",
               "mapTitle": "Map of {address}",
-              "galleryPhotoLabel": "{title} gallery photo {number}"
+              "galleryPhotoLabel": "{title} gallery photo {number}",
+              "tabsLabel": "Property information",
+              "tabs": {
+                "overview": "Overview",
+                "details": "Property Details",
+                "amenities": "Amenities",
+                "nearby": "Nearby",
+                "address": "Address"
+              },
+              "overviewHeading": "About this property",
+              "detailsHeading": "Property details",
+              "amenitiesHeading": "Features & amenities",
+              "nearbyHeading": "What's nearby",
+              "addressHeading": "Location & address",
+              "detailLabels": {
+                "propertyRef": "Property ID",
+                "propertyType": "Property type",
+                "status": "Status",
+                "price": "Price",
+                "sqft": "Living area",
+                "lotSize": "Lot size",
+                "beds": "Bedrooms",
+                "baths": "Bathrooms",
+                "floors": "Floors",
+                "yearBuilt": "Year built",
+                "garage": "Parking",
+                "heating": "Heating",
+                "cooling": "Cooling"
+              },
+              "addressLabels": {
+                "street": "Street",
+                "neighborhood": "Neighbourhood",
+                "city": "City",
+                "state": "State",
+                "zip": "ZIP code",
+                "country": "Country"
+              },
+              "galleryOpenLabel": "Open photo {number} of {total}",
+              "viewAllPhotosLabel": "View all {total} photos",
+              "lightboxLabel": "{title} photo viewer",
+              "closeLabel": "Close photo viewer",
+              "prevLabel": "Previous photo",
+              "nextLabel": "Next photo"
             }
           }
         },

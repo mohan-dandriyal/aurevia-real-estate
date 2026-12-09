@@ -1,51 +1,90 @@
-import type { PropertyItem } from "@/type/section";
-import { ParallaxFrame, Stagger, StaggerItem } from "@/components/common/Motion";
-import HomeImage from "../Home/HomeImage";
+"use client";
+
+import Image from "next/image";
+import { useState } from "react";
+import { Expand, Images } from "lucide-react";
+import PhotoLightbox from "@/components/common/PhotoLightbox";
+import type { PropertyDetailContentData, PropertyItem } from "@/type/section";
+import { Stagger, StaggerItem } from "@/components/common/Motion";
+
+const MAX_PHOTOS = 5;
 
 export default function PropertyDetailGallerySection({
   property,
-  photoLabel,
+  data,
 }: {
   property: PropertyItem;
-  photoLabel: string;
+  data: PropertyDetailContentData;
 }) {
-  const [featured, ...gallery] = [...new Set(property.gallery)]
-    .filter((image) => image !== property.image)
-    .slice(0, 4);
+  const photos = [...new Set([property.image, ...property.gallery])].slice(0, MAX_PHOTOS);
+  const total = photos.length;
+  const [active, setActive] = useState<number | null>(null);
 
-  if (!featured) return null;
+  const fill = (text: string, number?: number) =>
+    text
+      .replace("{title}", () => property.title)
+      .replace("{number}", String(number ?? ""))
+      .replace("{total}", String(total));
 
-  const photoAlt = (number: number) =>
-    photoLabel.replace("{title}", () => property.title).replace("{number}", String(number));
+  if (!total) return null;
 
   return (
     <section className="bg-bg-light pt-[var(--section-padding)]" aria-label={property.title}>
-      <div className={`section-shell grid gap-3 sm:gap-4 ${gallery.length ? "md:grid-cols-[1.45fr_1fr]" : ""}`}>
-        <ParallaxFrame range={6} className="aspect-[1.6] rounded-[var(--site-card-radius)] bg-bg-alt md:aspect-auto md:min-h-[420px]">
-          <HomeImage src={featured} alt={photoAlt(1)} sizes={gallery.length ? "(max-width: 767px) 95vw, 55vw" : "95vw"} />
-        </ParallaxFrame>
-        {gallery.length > 0 && (
-          <Stagger className={`grid gap-3 sm:gap-4 ${gallery.length > 1 ? "grid-cols-2" : ""}`} gap={0.1}>
-            {gallery.map((image, index) => (
-              <StaggerItem
-                key={image}
-                lift
-                className={`group relative aspect-[1.3] overflow-hidden rounded-[var(--site-card-radius)] bg-bg-alt ${
-                  gallery.length === 3 && index === 0 ? "col-span-2 aspect-[2.2]" : ""
-                }`}
+      <Stagger className={`section-shell prop-gallery count-${total}`} gap={0.08}>
+        {photos.map((src, index) => {
+          const isLast = index === total - 1 && total > 1;
+          return (
+            <StaggerItem key={src} className={`prop-gallery-item ${index === 0 ? "is-featured" : ""}`}>
+              <button
+                type="button"
+                className="prop-gallery-button group"
+                onClick={() => setActive(index)}
+                aria-label={fill(data.galleryOpenLabel, index + 1)}
               >
-                <div className="absolute inset-0 motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:scale-[1.08]">
-                  <HomeImage
-                    src={image}
-                    alt={photoAlt(index + 2)}
-                    sizes={gallery.length > 1 ? "(max-width: 767px) 46vw, 22vw" : "(max-width: 767px) 95vw, 40vw"}
+                <span className="absolute inset-0 motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:scale-[1.06]">
+                  <Image
+                    src={src}
+                    alt={fill(data.galleryPhotoLabel, index + 1)}
+                    fill
+                    sizes={index === 0 ? "(max-width: 767px) 95vw, 50vw" : "(max-width: 767px) 47vw, 24vw"}
+                    className="object-cover"
+                    priority={index === 0}
                   />
-                </div>
-              </StaggerItem>
-            ))}
-          </Stagger>
-        )}
-      </div>
+                </span>
+                <span className="prop-gallery-zoom" aria-hidden="true">
+                  <Expand size={16} />
+                </span>
+                {isLast && (
+                  <span className="prop-gallery-more" aria-hidden="true">
+                    <Images size={18} />
+                    {fill(data.viewAllPhotosLabel)}
+                  </span>
+                )}
+              </button>
+            </StaggerItem>
+          );
+        })}
+      </Stagger>
+      {active !== null && (
+        <PhotoLightbox
+          photos={photos.map((src, index) => ({
+            src,
+            alt: fill(data.galleryPhotoLabel, index + 1),
+            title: property.title,
+            kicker: property.address,
+          }))}
+          index={active}
+          onIndexChange={setActive}
+          onClose={() => setActive(null)}
+          labels={{
+            dialog: fill(data.lightboxLabel),
+            close: data.closeLabel,
+            previous: data.prevLabel,
+            next: data.nextLabel,
+            thumb: data.galleryOpenLabel,
+          }}
+        />
+      )}
     </section>
   );
 }
