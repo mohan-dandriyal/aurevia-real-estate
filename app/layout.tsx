@@ -4,6 +4,7 @@ import data from "@/data/data.json";
 import "./globals.css";
 import "./property-design.css";
 import "./home-layout.css";
+import "./inner-pages.css";
 import Header from "@/components/common/Header/Header";
 import Footer from "@/components/common/Footer/Footer";
 import PageMotion from "@/components/common/PageMotion";

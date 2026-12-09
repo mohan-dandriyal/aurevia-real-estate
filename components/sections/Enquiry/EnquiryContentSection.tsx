@@ -1,36 +1,20 @@
 import type { EnquiryIntroData } from "@/type/section";
-export default function EnquiryContentSection({
-  data,
-}: {
-  data: EnquiryIntroData;
-}) {
+import { FadeUp, ParallaxFrame, SplitHeading, Stagger } from "@/components/common/Motion";
+import HomeImage from "../Home/HomeImage";
+
+export default function EnquiryContentSection({ data }: { data: EnquiryIntroData }) {
   return (
-    <div className="enquiry-content-wrapper min-w-0 overflow-hidden border border-border bg-bg-alt p-6 text-text sm:p-8 lg:p-10">
-      <div className="enquiry-content-tagline section-kicker mb-3">
-        <span className="enquiry-content-tagline-icon [color:var(--color-accent)] [opacity:0.5]" />
-        {data.tagline}
-      </div>
-      <h2 className="enquiry-content-title mb-6">
-        {data.titleStart}
-        <br />
-        {data.titleMiddle}{" "}
-        <span className="enquiry-content-title-highlight text-[var(--color-accent)]">
-          {data.titleHighlight}
-        </span>
-      </h2>
-      <p className="enquiry-content-desc my-5 max-w-prose text-sm leading-relaxed text-text-light">
-        {data.description1}
-        <br />
-        <br />
-        {data.description2}
-      </p>
-      <div className="enquiry-content-img-wrapper aspect-[1.45] overflow-hidden rounded-2xl bg-primary">
-        <img
-          src={data.image}
-          alt={data.imageAlt}
-          className="enquiry-content-img [width:100%] [height:100%] [object-fit:cover]"
-        />
-      </div>
-    </div>
+    <Stagger className="consult-intro" amount={0.15}>
+      <FadeUp as="p" className="section-kicker">{data.tagline}</FadeUp>
+      <SplitHeading
+        text={`${data.titleStart} ${data.titleMiddle} ${data.titleHighlight}`}
+        className="section-heading mt-3"
+      />
+      <FadeUp as="p" className="mt-5 max-w-prose text-sm leading-relaxed text-text-light">{data.description1}</FadeUp>
+      <FadeUp as="p" className="mt-3 max-w-prose text-sm leading-relaxed text-text-light">{data.description2}</FadeUp>
+      <ParallaxFrame range={6} className="consult-intro-photo">
+        <HomeImage src={data.image} alt={data.imageAlt} sizes="(min-width: 900px) 40vw, 95vw" />
+      </ParallaxFrame>
+    </Stagger>
   );
 }

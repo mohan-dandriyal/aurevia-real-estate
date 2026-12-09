@@ -19,7 +19,7 @@ export default function Quote() {
           data={sections.QuoteHeader.variants.QuoteHeaderSection}
         />
         <div className="consultation-layout">
-          <aside className="min-w-0 self-start rounded-lg border border-border bg-bg-alt p-3 sm:p-4">
+          <aside className="min-w-0 self-start lg:sticky lg:top-28">
             <QuoteSidebarWidget
               data={sections.QuoteSidebar.variants.QuoteSidebarWidget}
               contact={

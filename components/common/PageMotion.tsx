@@ -11,6 +11,13 @@ const revealTargets = [
   ".property-photo-tile",
   ".cta-banner",
   ".partner-logo-box",
+  ".enquiry-form-box",
+  ".quote-form-wrapper",
+  ".career-apply-wrapper",
+  ".apply-sidebar",
+  ".faq-form-panel",
+  ".policy-nav",
+  ".prop-search-sidebar",
   '[class$="-card"]',
   '[class*="-card "]',
 ].join(", ");

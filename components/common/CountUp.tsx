@@ -3,15 +3,21 @@
 import { animate, useInView, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 
+const numberPattern = /^([^\d-]*)(-?\d[\d,]*(?:\.\d+)?)(.*)$/;
+
 export default function CountUp({ value }: { value: string | number }) {
   const text = String(value);
   const element = useRef<HTMLSpanElement>(null);
   const visible = useInView(element, { once: true, amount: 0.55 });
   const reduced = useReducedMotion();
-  const [display, setDisplay] = useState(text);
+  // Start from the zero form ("0+", "0%") so the count-up never flashes the final value first.
+  const [display, setDisplay] = useState(() => {
+    const parts = text.match(numberPattern);
+    return parts ? `${parts[1]}0${parts[3]}` : text;
+  });
 
   useEffect(() => {
-    const parts = text.match(/^([^\d-]*)(-?\d[\d,]*(?:\.\d+)?)(.*)$/);
+    const parts = text.match(numberPattern);
     if (reduced || !visible || !parts) return;
     const [, prefix, digits, suffix] = parts;
     const target = Number(digits.replace(/,/g, ""));

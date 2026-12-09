@@ -3,14 +3,17 @@
 import { useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, Maximize2, X } from "lucide-react";
 import type { GalleryData } from "@/type/section";
-import { Photo, Reveal } from "../Home/HomeMotion";
-import { heading, imageZoom, kicker, shell } from "../Home/HomeStyles";
+import { motion, useReducedMotion } from "motion/react";
+import { SectionHeader, ease } from "@/components/common/Motion";
+import { Photo } from "../Home/HomeMotion";
+import { imageZoom, shell } from "../Home/HomeStyles";
 
 export default function GalleryGridSection({ data }: { data: GalleryData }) {
   const { portfolio, ui } = data;
   const [index, setIndex] = useState(0);
   const dialog = useRef<HTMLDialogElement>(null);
 
+  const reduce = !!useReducedMotion();
   const selected = portfolio[index];
 
   function move(offset: number) {
@@ -22,20 +25,31 @@ export default function GalleryGridSection({ data }: { data: GalleryData }) {
   return (
     <section className="gallery-work section-space" aria-labelledby="gallery-work-title">
       <div className={shell}>
-        <Reveal as="header" className="gallery-work-heading">
-          <div>
-            <p className={kicker}>{ui.subtitle}</p>
-            <h2 id="gallery-work-title" className={`${heading} mt-3`}>{ui.title}</h2>
-          </div>
-          <p className="max-w-[42ch] text-sm leading-relaxed text-text-light">
-            {ui.description}
-          </p>
-        </Reveal>
-        <div className="property-photo-board" role="group" aria-label={ui.selectionLabel}>
+        <SectionHeader
+          id="gallery-work-title"
+          kicker={ui.subtitle}
+          title={ui.title}
+          description={ui.description}
+        />
+        <motion.div
+          className="property-photo-board"
+          role="group"
+          aria-label={ui.selectionLabel}
+          data-motion-reveal=""
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, amount: 0.05 }}
+          variants={{ hidden: {}, show: { transition: { staggerChildren: 0.08 } } }}
+        >
           {portfolio.map((item, position) => (
-            <button
+            <motion.button
               key={item.id}
               type="button"
+              data-button-motion="photo"
+              variants={{
+                hidden: reduce ? { opacity: 0 } : { opacity: 0, y: 40, scale: 0.96 },
+                show: { opacity: 1, y: 0, scale: 1, transition: { duration: reduce ? 0.2 : 0.75, ease } },
+              }}
               aria-label={ui.enlargeLabel + " " + item.title}
               onClick={() => { setIndex(position); dialog.current?.showModal(); }}
               className="property-photo-tile group"
@@ -57,14 +71,14 @@ export default function GalleryGridSection({ data }: { data: GalleryData }) {
                 </span>
                 <Maximize2 className="gallery-photo-expand" size={16} aria-hidden="true" />
               </span>
-            </button>
+            </motion.button>
           ))}
-        </div>
+        </motion.div>
       </div>
       <dialog
         ref={dialog}
         aria-label={ui.fullscreenAlt}
-        className="m-auto w-[min(94vw,1000px)] rounded-2xl border border-border bg-surface p-4 text-text backdrop:bg-black/85"
+        className="gallery-dialog m-auto w-[min(94vw,1000px)] rounded-2xl border border-border bg-surface p-3 text-text backdrop:bg-[#1c1030]/85 sm:p-4"
         onClick={(event) => {
           if (event.target === event.currentTarget) event.currentTarget.close();
         }}

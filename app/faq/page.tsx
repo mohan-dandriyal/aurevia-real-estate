@@ -14,7 +14,7 @@ export default function Faq() {
       />
       <PageBody className="grid items-start gap-8 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
         <FaqAccordionSection faqs={sections.FAQ.variants.FAQ.faqs} />
-        <div className="min-w-0 border border-border bg-bg-alt p-4 sm:p-8 lg:sticky lg:top-24">
+        <div className="faq-form-panel min-w-0 lg:sticky lg:top-28">
           <FaqFormSection
             data={sections.FaqFormSection.variants.RealEstateFaqForm1}
           />

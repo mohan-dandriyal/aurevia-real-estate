@@ -80,13 +80,6 @@
 
 .property-page-banner-media img { object-position: center 48%; }
 
-.property-page-banner-media::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, #21182ea8, #21182e22 85%),
-    linear-gradient(0deg, #21182eee, transparent 86%);
-}
 
 .site-interior h2,
 .site-interior :is(.contact-form-title, .form-section-title, .faq-form-title, .cta-banner-title) {
@@ -338,10 +331,6 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .property-page-banner-copy > nav { animation: banner-copy-enter .38s ease-out both; }
-  .property-page-banner-copy > h1 { animation: banner-copy-enter .55s .06s cubic-bezier(.22,1,.36,1) both; }
-  .property-page-banner-media img { animation: banner-image-enter .85s cubic-bezier(.22,1,.36,1) both; }
-  .property-page-banner-copy:focus-within > nav,
   .site-interior [data-scroll-enter]:focus-within { animation: none; }
 }
 
@@ -350,10 +339,6 @@
   to { opacity: 1; transform: translateY(0); }
 }
 
-@keyframes banner-image-enter {
-  from { transform: scale(1.045); }
-  to { transform: scale(1); }
-}
 
 /* Inner page content shares the homepage type system, with quieter reading sizes. */
 .site-interior h2 {

@@ -2,27 +2,37 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import CountUp from "@/components/common/CountUp";
 import type { AchievementsData } from "@/type/section";
+import { FadeUp, SplitHeading, Stagger, StaggerItem } from "@/components/common/Motion";
 import { pill } from "../Home/HomeStyles";
 
 export default function AchievementsSection({ data }: { data: AchievementsData }) {
   return (
     <section className="company-achievements section-space">
       <div className="section-shell">
-        <div className="company-achievements-heading">
+        <Stagger as="header" className="company-achievements-heading" amount={0.4}>
           <div>
-            <p className="section-kicker">{data.tagline}</p>
-            <h2 className="mt-3" dangerouslySetInnerHTML={{ __html: data.title }} />
+            <FadeUp as="p" className="section-kicker">{data.tagline}</FadeUp>
+            <SplitHeading text={data.title} className="section-heading mt-3" />
           </div>
-          <Link href={data.ctaUrl} className={pill}>{data.ctaText}<ArrowUpRight size={16} aria-hidden="true" /></Link>
-        </div>
-        <dl className="company-achievements-grid">
+          <FadeUp>
+            <Link href={data.ctaUrl} className={pill}>
+              {data.ctaText}
+              <ArrowUpRight size={16} aria-hidden="true" />
+            </Link>
+          </FadeUp>
+        </Stagger>
+        <Stagger as="dl" className="company-achievements-grid" gap={0.1}>
           {data.stats.map((stat) => (
-            <div key={stat.label}>
+            <StaggerItem key={stat.label} lift sheen className="company-achievements-stat">
               <dt>{stat.label}</dt>
-              <dd><CountUp value={stat.value} />{stat.suffix}{stat.symbol}</dd>
-            </div>
+              <dd>
+                <CountUp value={stat.value} />
+                {stat.suffix}
+                {stat.symbol}
+              </dd>
+            </StaggerItem>
           ))}
-        </dl>
+        </Stagger>
       </div>
     </section>
   );

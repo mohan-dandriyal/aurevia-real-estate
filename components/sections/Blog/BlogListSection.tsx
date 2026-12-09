@@ -2,90 +2,77 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { ArrowUpRight } from "lucide-react";
 import type { BlogListingData } from "@/type/section";
-import { Photo, Reveal } from "../Home/HomeMotion";
-import { imageZoom } from "../Home/HomeStyles";
+import { Stagger, StaggerItem } from "@/components/common/Motion";
+import HomeImage from "../Home/HomeImage";
 
 export default function BlogListSection({ data }: { data: BlogListingData }) {
   const { blogs, ui } = data;
   const [page, setPage] = useState(1);
   const pageCount = Math.ceil(blogs.length / ui.itemsPerPage) || 1;
-  const visible = blogs.slice(
-    (page - 1) * ui.itemsPerPage,
-    page * ui.itemsPerPage,
-  );
+  const visible = blogs.slice((page - 1) * ui.itemsPerPage, page * ui.itemsPerPage);
 
   return (
     <div className="min-w-0 flex-1">
-      <div key={page} className="journal-list grid gap-4">
-        {visible.map((blog, index) => (
-          <Reveal
-            key={blog.id}
-            image
-            delay={Math.min(index * 0.07, 0.21)}
-            className="h-full"
-          >
-            <article className="journal-entry overflow-hidden border border-border bg-surface">
+      <Stagger key={page} as="ul" className="journal-list grid gap-5" gap={0.1} amount={0.05}>
+        {visible.map((blog) => (
+          <StaggerItem as="li" key={blog.id} lift sheen className="rounded-[var(--site-card-radius)]">
+            <article className="journal-entry group overflow-hidden border border-border bg-surface">
               <Link
                 href={`${ui.detailBasePath}/${blog.id}`}
                 aria-label={blog.title}
-                className={`group relative block overflow-hidden bg-bg-alt aspect-[1.45]`}
+                tabIndex={-1}
+                className="relative block aspect-[1.45] overflow-hidden bg-bg-alt"
               >
-                <Photo
-                  src={blog.image}
-                  alt=""
-                  sizes="(max-width: 639px) 95vw, 60vw"
-                  className={imageZoom}
-                />
+                <div className="absolute inset-0 motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:scale-[1.07]">
+                  <HomeImage src={blog.image} sizes="(max-width: 639px) 95vw, 60vw" />
+                </div>
               </Link>
-              <div className="flex flex-1 flex-col p-5 lg:p-6">
-                <div className="flex flex-wrap gap-x-3 gap-y-1 text-xs font-semibold text-bronze">
+              <div className="flex flex-1 flex-col p-5 lg:p-7">
+                <p className="home-label flex flex-wrap gap-x-3 gap-y-1">
                   <span>
                     {ui.byLabel} {blog.author}
                   </span>
+                  <span aria-hidden="true">·</span>
                   <span>{blog.date}</span>
-                </div>
-                <h2 className="my-3 journal-entry-title">
-                  <Link
-                    href={`${ui.detailBasePath}/${blog.id}`}
-                    className="hover:text-bronze"
-                  >
+                </p>
+                <h2 className="journal-entry-title my-3">
+                  <Link href={`${ui.detailBasePath}/${blog.id}`} className="hover:underline hover:underline-offset-4">
                     {blog.title}
                   </Link>
                 </h2>
-                <p className="mb-4 max-w-prose text-sm leading-relaxed text-text-light">
-                  {blog.excerpt}
-                </p>
+                <p className="mb-5 max-w-prose text-sm leading-relaxed text-text-light">{blog.excerpt}</p>
                 <Link
                   href={`${ui.detailBasePath}/${blog.id}`}
-                  className="mt-auto inline-flex items-center gap-2 border-t border-border pt-3 text-sm font-bold text-accent"
+                  className="home-text-link group/link mt-auto"
+                  aria-label={`${ui.readMoreText}: ${blog.title}`}
                 >
-                  {ui.readMoreText} <span aria-hidden="true">↗</span>
+                  {ui.readMoreText}
+                  <ArrowUpRight
+                    size={16}
+                    aria-hidden="true"
+                    className="transition-transform duration-300 group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5"
+                  />
                 </Link>
               </div>
             </article>
-          </Reveal>
+          </StaggerItem>
         ))}
-      </div>
+      </Stagger>
       {pageCount > 1 && (
-        <nav aria-label={data.ui.paginationLabel} className="mt-6 flex gap-2">
+        <nav aria-label={ui.paginationLabel} className="inner-pagination !justify-start">
           {Array.from({ length: pageCount }, (_, index) => (
             <button
               type="button"
               key={index}
               aria-current={page === index + 1 ? "page" : undefined}
               onClick={() => setPage(index + 1)}
-              className="size-10 rounded-full border border-border bg-surface text-sm font-bold aria-[current=page]:bg-accent aria-[current=page]:text-white"
             >
               {String(index + 1).padStart(2, "0")}
             </button>
           ))}
-          <button
-            type="button"
-            disabled={page === pageCount}
-            onClick={() => setPage(page + 1)}
-            className="size-10 rounded-full border border-border bg-surface disabled:opacity-40"
-          >
+          <button type="button" disabled={page === pageCount} onClick={() => setPage(page + 1)}>
             {ui.nextPageLabel}
           </button>
         </nav>

@@ -1,40 +1,33 @@
-import type { BlogItem, RecentPostsSettings } from "@/type/section";
 import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
+import type { BlogItem, RecentPostsSettings } from "@/type/section";
+import { FadeUp, Stagger } from "@/components/common/Motion";
+import HomeImage from "../Home/HomeImage";
 
-export default function RecentPostsSidebarWidget({
-  blogs,
-  data,
-}: {
-  blogs: BlogItem[];
-  data: RecentPostsSettings;
-}) {
+export default function RecentPostsSidebarWidget({ blogs, data }: { blogs: BlogItem[]; data: RecentPostsSettings }) {
   if (!blogs.length) return null;
+
   return (
-    <div className="recent-posts-sidebar [padding:32px] [background-color:var(--color-surface)] [border-radius:8px] [border:1px_solid_var(--color-border)] [margin-top:40px]">
-      <h3 className="recent-posts-title [font-size:1.2rem] [margin-bottom:8px] [font-weight:700] [text-transform:uppercase] [letter-spacing:0.05em]">
-        {data.title}
-      </h3>
-      <div className="recent-posts-divider [width:40px] [height:2px] [background-color:var(--color-accent)] [margin-bottom:24px]" />
-      <div className="recent-posts-list [display:flex] [flex-direction:column] [gap:20px]">
+    <Stagger className="detail-sidebar-card" gap={0.08}>
+      <FadeUp as="p" className="section-kicker">{data.title}</FadeUp>
+      <ul className="recent-post-list">
         {blogs.slice(0, 3).map((blog) => (
-          <Link
-            href={`${data.detailBasePath}/${blog.id}`}
-            key={blog.id}
-            className="recent-post-item [display:flex] [gap:16px] [align-items:center] [text-decoration:none]"
-          >
-            <div>
-              <div className="recent-post-date [font-size:0.75rem] [color:var(--color-accent)] [margin-bottom:4px]">
-                {blog.date}
-              </div>
-              <h4 className="recent-post-title [font-size:0.95rem] [line-height:1.4] [color:var(--color-text)]">
-                {blog.title.length > 40
-                  ? `${blog.title.substring(0, 40)}...`
-                  : blog.title}
-              </h4>
-            </div>
-          </Link>
+          <FadeUp as="li" key={blog.id}>
+            <Link href={`${data.detailBasePath}/${blog.id}`} className="recent-post group">
+              <span className="recent-post-photo">
+                <span className="absolute inset-0 motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-110">
+                  <HomeImage src={blog.image} sizes="72px" />
+                </span>
+              </span>
+              <span className="min-w-0">
+                <span className="home-label block">{blog.date}</span>
+                <span className="recent-post-title">{blog.title}</span>
+              </span>
+              <ArrowUpRight size={16} aria-hidden="true" className="shrink-0 opacity-50 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:opacity-100" />
+            </Link>
+          </FadeUp>
         ))}
-      </div>
-    </div>
+      </ul>
+    </Stagger>
   );
 }

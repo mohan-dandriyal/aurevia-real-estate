@@ -27,7 +27,8 @@ export default function ContactInfoSection({
   ];
 
   return (
-    <Reveal className="min-w-0 border border-border bg-bg-alt p-6 text-text sm:p-8 lg:p-10">
+    <Reveal className="contact-info-card min-w-0 text-text">
+      <p className="section-kicker mb-3">{contact.ui.visitLabel}</p>
       <h2>
         {contact.ui.headingStart}{" "}
         <span className="text-[var(--color-accent)]">
