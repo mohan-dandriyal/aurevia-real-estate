@@ -221,7 +221,7 @@ export default function WeAreSection({
 
         <motion.div variants={fadeUp}>
           <Link className="home-text-link group" href={story.learnMoreUrl}>
-            About Associates Property
+            About Aurevia Real Estate
             <ArrowUpRight
               size={17}
               className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"

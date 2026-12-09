@@ -35,7 +35,10 @@ const footerData = data.common.Footer.variants.RealEstateFooter1;
 export const metadata: Metadata = {
   title: metadataData.title,
   description: metadataData.description,
-  icons: { icon: { url: "/images/brand-icon.webp", type: "image/webp", sizes: "128x128" } },
+  icons: {
+    icon: { url: "/images/brand-icon.webp", type: "image/webp", sizes: "512x512" },
+    apple: { url: "/images/brand-icon.webp", type: "image/webp", sizes: "512x512" },
+  },
 };
 
 export default function RootLayout({

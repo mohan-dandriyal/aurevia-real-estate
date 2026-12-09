@@ -98,8 +98,8 @@ export default function Header({ data }: { data: HeaderData }) {
           <Image
             src={data.logo}
             alt={data.logoText}
-            width={2172}
-            height={724}
+            width={1086}
+            height={362}
             loading="eager"
             fetchPriority="high"
             unoptimized

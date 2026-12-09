@@ -5,7 +5,7 @@ import { ArrowUp, ArrowUpRight } from "lucide-react";
 import { motion, useReducedMotion, type Variants } from "motion/react";
 import Image from "next/image";
 import Link from "next/link";
-import footerLogo from "../../../public/images/footer-logo.png";
+import footerLogo from "../../../public/images/footer-logo.webp";
 import { shell } from "@/components/sections/Home/HomeStyles";
 
 const ease = [0.22, 1, 0.36, 1] as const;

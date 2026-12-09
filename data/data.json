@@ -1,7 +1,7 @@
 {
   "common": {
     "Metadata": {
-      "title": "Associates Property | Buy, Sell & Invest in Real Estate",
+      "title": "Aurevia Real Estate | Buy, Sell & Invest in Property",
       "description": "Discover residential and commercial properties with expert real estate guidance.",
       "language": "en"
     },
@@ -9,7 +9,7 @@
       "variants": {
         "RealEstateHeader1": {
           "logo": "/images/logo.webp",
-          "logoText": "Associates Property",
+          "logoText": "Aurevia Real Estate",
           "navigation": [
             {
               "label": "Home",
@@ -133,7 +133,7 @@
               "url": "/contact-02"
             }
           ],
-          "logoAlt": "Property Logo",
+          "logoAlt": "Aurevia Real Estate logo",
           "contactPhone": "+1 (000) 000-0000",
           "servicesNav": [
             {
@@ -164,7 +164,7 @@
           ],
           "logoUrl": "/",
           "ui": {
-            "logoLinkLabel": "Associates Property home",
+            "logoLinkLabel": "Aurevia Real Estate home",
             "mainNavigationLabel": "Main navigation",
             "submenuToggleLabel": "Toggle {label} submenu",
             "openMenuLabel": "Open menu",
@@ -280,8 +280,8 @@
               }
             ]
           },
-          "logo": "/images/property_logo.webp",
-          "copyright": "© 2026 Associates Property. All rights reserved.",
+          "logo": "/images/footer-logo.webp",
+          "copyright": "© 2026 Aurevia Real Estate. All rights reserved.",
           "designCredit": {
             "label": "Lestow",
             "url": "https://www.lestow.com/"
@@ -311,7 +311,7 @@
             "contact": "Contact"
           },
           "logoUrl": "/",
-          "brandName": "Associates",
+          "brandName": "Aurevia Real Estate",
           "contactUrl": "/contact",
           "designCreditPrefix": " | Designed by ",
           "brandSuffix": "."
@@ -1486,7 +1486,7 @@
                   "image": "/images/real-estate/home-buying-checklist.webp",
                   "date": "Aug 10, 2026",
                   "excerpt": "Compare neighbourhoods, total costs, and property documents before making an offer.",
-                  "author": "Associates Property"
+                  "author": "Aurevia Real Estate"
                 },
                 {
                   "id": "how-to-increase-your-property-value",
@@ -1494,7 +1494,7 @@
                   "image": "/images/real-estate/property-sale-staging.webp",
                   "date": "Aug 12, 2026",
                   "excerpt": "Make your listing easier to assess with clear photos, accurate room details, and a plan for viewings.",
-                  "author": "Associates Property"
+                  "author": "Aurevia Real Estate"
                 },
                 {
                   "id": "sustainable-architecture-innovations",
@@ -1502,7 +1502,7 @@
                   "image": "/images/residential-solar.webp",
                   "date": "Aug 15, 2026",
                   "excerpt": "Compare energy records, solar equipment, glazing, and likely running costs when viewing homes.",
-                  "author": "Associates Property"
+                  "author": "Aurevia Real Estate"
                 }
               ],
               "subtitle": "Latest News",
@@ -1624,7 +1624,7 @@
               "hours": "Monday - Saturday\n10:00 AM - 07:00 PM",
               "mapSrc": "",
               "introText": "We're here to help! Whether you have a question, need support, or want to discuss your next property investment, feel free to reach out to us.",
-              "mapLocationName": "Associates Property",
+              "mapLocationName": "Aurevia Real Estate",
               "mapLocationAddress": "123, Business Park, Sector 62"
             }
           }
@@ -1734,11 +1734,11 @@
                   "image": "/images/real-estate/home-buying-checklist.webp",
                   "date": "Aug 10, 2026",
                   "excerpt": "Compare neighbourhoods, total costs, and property documents before making an offer.",
-                  "author": "Associates Property",
+                  "author": "Aurevia Real Estate",
                   "comments": 3,
                   "blockquote": {
                     "text": "The right property begins with understanding what matters most to you.",
-                    "author": "Associates Property"
+                    "author": "Aurevia Real Estate"
                   },
                   "extraImage1": "/images/real-estate/home-buying-dining-room.webp",
                   "extraImage1Alt": "A daylit dining room",
@@ -1752,11 +1752,11 @@
                   "image": "/images/real-estate/property-sale-staging.webp",
                   "date": "Aug 12, 2026",
                   "excerpt": "Make your listing easier to assess with clear photos, accurate room details, and a plan for viewings.",
-                  "author": "Associates Property",
+                  "author": "Aurevia Real Estate",
                   "comments": 3,
                   "blockquote": {
                     "text": "The right property begins with understanding what matters most to you.",
-                    "author": "Associates Property"
+                    "author": "Aurevia Real Estate"
                   },
                   "extraImage1": "/images/real-estate/sale-ready-kitchen.webp",
                   "extraImage1Alt": "A bright kitchen with a timber island",
@@ -1770,11 +1770,11 @@
                   "image": "/images/residential-solar.webp",
                   "date": "Aug 15, 2026",
                   "excerpt": "Compare energy records, solar equipment, glazing, and likely running costs when viewing homes.",
-                  "author": "Associates Property",
+                  "author": "Aurevia Real Estate",
                   "comments": 3,
                   "blockquote": {
                     "text": "The right property begins with understanding what matters most to you.",
-                    "author": "Associates Property"
+                    "author": "Aurevia Real Estate"
                   },
                   "extraImage1": "/images/real-estate/efficient-timber-home.webp",
                   "extraImage1Alt": "A timber-clad house with energy-efficient windows and a rain garden",
@@ -2119,7 +2119,7 @@
               "hours": "Monday - Saturday\n10:00 AM - 07:00 PM",
               "mapSrc": "",
               "introText": "We're here to help! Whether you have a question, need support, or want to discuss your next property investment, feel free to reach out to us.",
-              "mapLocationName": "Associates Property",
+              "mapLocationName": "Aurevia Real Estate",
               "mapLocationAddress": "123, Business Park, Sector 62",
               "ui": {
                 "headingStart": "Get In",
@@ -4043,7 +4043,7 @@
         "CareerIntro": {
           "variants": {
             "CareerIntroSection": {
-              "tagline": "CAREERS AT ASSOCIATES PROPERTY",
+              "tagline": "CAREERS AT AUREVIA REAL ESTATE",
               "title": "Work With Our Real Estate Team",
               "description": "Help buyers, sellers, and tenants make informed property decisions. Explore roles in client services, listings, and property operations.",
               "image": "/images/real-estate/careers-team.webp",
